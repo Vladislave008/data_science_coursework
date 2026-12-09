@@ -45,6 +45,6 @@ Google Диск/                         # Внешнее хранилище, у
 ```
 
 ## Данные
-Исходники и разметка обогащения и синтетики доступны на [Google Диске](https://drive.google.com/drive/folders/16-iE-jhsCjpNjNAjkIP-RiyXmRPzL8LK?usp=sharing).
+Исходники, результаты и разметка обогащения и синтетики доступны на [Google Диске](https://drive.google.com/drive/folders/16-iE-jhsCjpNjNAjkIP-RiyXmRPzL8LK?usp=sharing).
 
 В корне Google Диска также находится папка `text-dataset/` с копией файла `emotion-recognition/data/train-00000-of-00001.parquet` из репозитория.
