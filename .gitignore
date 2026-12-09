@@ -1,2 +1,5 @@
 .venv/
 .venv
+/synthetics/
+/enrichment/enrichment-photo/
+/enrichment/enrichment-text/
