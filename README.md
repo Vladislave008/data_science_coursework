@@ -37,14 +37,39 @@ Google Диск/                         # Внешнее хранилище, у
 │           ├── label_studio.json     # Задания без меток
 │           └── hide_labels.py
 └── synthetics/                       # Синтетические данные
-    └── images-dota/
-        ├── planes/
-        ├── ships/
-        ├── storage-tanks/
-        └── tennis-courts/
+    ├── images-dota/                  # Синтетические снимки CC-Diff
+    │   ├── planes/
+    │   ├── ships/
+    │   ├── storage-tanks/
+    │   └── tennis-courts/
+    └── text-emotion/                 # Синтетические тексты Qwen3-4B-Instruct-2507
+        ├── emotion-qwen3-pilot-kaggle_v1.ipynb
+        ├── emotion-qwen3-pilot-kaggle_v2.ipynb
+        ├── emotion-qwen3-pilot-kaggle_v3.ipynb
+        ├── emotion-qwen3-main-20000-kaggle.ipynb
+        ├── emotion_qwen3_pilot_v1/    # Проба: 300 текстов, данные и отчёты оценки
+        ├── emotion_qwen3_pilot_v2/    # Проба: 300 текстов, данные и отчёты оценки
+        ├── emotion_qwen3_pilot_v3/    # Проба: 300 текстов, данные и аудит тегов
+        └── emotion_qwen3_main_20000/
+            └── emotion_qwen3_main_20000/
+                ├── texts.jsonl      # Тексты, метки и теги: 20 000 записей
+                ├── results.csv      # Табличная выгрузка с техническими флагами
+                ├── chunks/          # 39 JSONL-блоков по 512 записей и один на 32
+                ├── topics.json      # Канонические ситуации и варианты тегов
+                ├── topic_frequencies.csv
+                ├── tag_decisions.jsonl   # Решения по объединению тегов
+                ├── summary.json     # Сводка состава и технических проверок
+                ├── generation_report.json # Статистика генерации
+                └── review_prompt_ru.txt   # Критерии последующей оценки LLM
 ```
 
 ## Данные
 Исходники, результаты и разметка обогащения и синтетики доступны на [Google Диске](https://drive.google.com/drive/folders/16-iE-jhsCjpNjNAjkIP-RiyXmRPzL8LK?usp=sharing).
 
 В корне Google Диска также находится папка `text-dataset/` с копией файла `emotion-recognition/data/train-00000-of-00001.parquet` из репозитория.
+
+## Текстовая синтетика
+
+В `synthetics/text-emotion/` сохранены три пилотные партии по 300 текстов и основная партия из 20 000 английских реплик. Ноутбуки содержат алгоритм генерации, промпты и параметры запуска. Пилотные папки содержат вложенную одноимённую папку с данными, сводками, статистикой генерации и каталогом `llm_review_2026-12-13/` с отчётами оценки; у v3 также сохранён аудит объединения тегов.
+
+Для обучения из основной партии используются поля `text` и `requested_label` в `texts.jsonl` или `results.csv`. Метки соответствуют классам исходного датасета: `sadness` — 3334 записи, `joy` — 3334, `love`, `anger`, `fear`, `surprise` — по 3333. Теги ситуаций и служебные поля не включаются во вход классификатора. Это кандидаты с заданными генератору метками; перед обучением нужно обработать пустые тексты, повторы и конфликтующие метки.
