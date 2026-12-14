@@ -41,6 +41,7 @@ Google Диск/                         # Внешнее хранилище, у
     │   ├── planes/
     │   ├── ships/
     │   ├── storage-tanks/
+    │   ├── swimming-pools/
     │   └── tennis-courts/
     └── text-emotion/                 # Синтетические тексты Qwen3-4B-Instruct-2507
         ├── emotion-qwen3-pilot-kaggle_v1.ipynb
