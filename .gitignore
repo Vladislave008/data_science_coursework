@@ -1,5 +1,11 @@
 .venv/
 .venv
-/synthetics/
+/output/
+/tmp/
+/synthetics/images-dota
+/synthetics/text-emotion
 /enrichment/enrichment-photo/
 /enrichment/enrichment-text/
+main.tex
+/import_label_studio_v.py
+import_label_studio_v.py
