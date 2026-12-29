@@ -1,7 +1,9 @@
 .venv/
 .venv
+__pycache__/
 /output/
 /tmp/
+
 /synthetics/images-dota
 /synthetics/text-emotion
 /enrichment/enrichment-photo/
